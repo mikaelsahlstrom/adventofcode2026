@@ -31,12 +31,12 @@ fn main()
                 },
                 "2" =>
                 {
-                    // day1::part2();
+                    day1::part2();
                 },
                 "all" | &_ =>
                 {
                     day1::part1();
-                    // day1::part2();
+                    day1::part2();
                 }
             }
         },
@@ -44,7 +44,7 @@ fn main()
         {
             println!("Day 1");
             day1::part1();
-            // day1::part2();
+            day1::part2();
         }
     }
 }
