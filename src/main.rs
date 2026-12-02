@@ -3,6 +3,7 @@ use clap::Parser;
 mod utils;
 
 mod day1;
+mod day2;
 
 #[derive(Parser)]
 #[command(author, version, about, long_about)]
@@ -37,6 +38,26 @@ fn main()
                 {
                     day1::part1();
                     day1::part2();
+                }
+            }
+        },
+        "2" =>
+        {
+            println!("Day 2");
+            match args.part.as_str()
+            {
+                "1" =>
+                {
+                    day2::part1();
+                },
+                "2" =>
+                {
+                    day2::part2();
+                },
+                "all" | &_ =>
+                {
+                    day2::part1();
+                    day2::part2();
                 }
             }
         },
