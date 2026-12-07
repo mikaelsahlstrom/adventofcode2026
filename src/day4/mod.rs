@@ -63,7 +63,20 @@ pub fn part1()
 
 pub fn part2()
 {
+    let mut barcode = String::new();
 
+    if let Ok(lines) = utils::read_lines("src/day4/input")
+    {
+        for line in lines
+        {
+            if let Ok(line) = line
+            {
+                barcode.push_str(line.trim());
+            }
+        }
+    }
+
+    println!("Part 2: {}", min_instructions(barcode.as_str()));
 }
 
 #[cfg(test)]
@@ -89,5 +102,32 @@ mod tests
         let total: usize = example.lines().map(min_instructions).sum();
 
         assert_eq!(total, 16);
+    }
+
+    #[test]
+    fn example_giant_barcode()
+    {
+        // Part 2: the same lines glued together form one long barcode.
+        let lines = [
+            "rro??",
+            "?g",
+            "?g???",
+            "??r?????",
+            "??g?",
+            "??",
+            "yy?v?o",
+            "???v",
+            "b?g??",
+            "?y??v?or",
+            "????r?o",
+            "??",
+            "?????",
+            "?r??v?r",
+        ];
+
+        let barcode: String = lines.concat();
+
+        assert_eq!(barcode.chars().count(), 70);
+        assert_eq!(min_instructions(&barcode), 16);
     }
 }
