@@ -6,7 +6,6 @@ const MAX_DISPLAY: u32 = 10000;
 #[derive(PartialEq, Debug)]
 enum Button
 {
-    None,
     Append(u32),
     Multiply(u32),
     Divide(u32),
@@ -21,7 +20,6 @@ impl Button
     {
         match self
         {
-            Button::None => from,
             Button::Append(i) =>
             {
                 let result: String = from.to_string() + i.to_string().as_str();
@@ -58,7 +56,6 @@ impl Button
     {
         let result = match self
         {
-            Button::None => Some(from),
             Button::Append(i) =>
             {
                 let result: String = from.to_string() + i.to_string().as_str();
@@ -119,42 +116,10 @@ pub fn part1()
     {
         let mut current: u32 = 0;
 
-        if matches!(button1, Button::None)
-        {
-            continue;
-        }
-
         for button2 in &input
         {
-            if matches!(button2, Button::None)
-            {
-                current = button1.execute(current);
-
-                if !found.contains(&current)
-                {
-                    found.push(current);
-                }
-
-                current = 0;
-                continue;
-            }
-
             for button3 in &input
             {
-                if matches!(button3, Button::None)
-                {
-                    current = button1.execute(current);
-                    current = button2.execute(current);
-
-                    if !found.contains(&current)
-                    {
-                        found.push(current);
-                    }
-
-                    current = 0;
-                    continue;
-                }
-
                 current = button1.execute(current);
                 current = button2.execute(current);
                 current = button3.execute(current);
