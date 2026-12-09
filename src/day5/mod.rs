@@ -1,3 +1,8 @@
+use std::collections::HashSet;
+
+// The fancy microwave's screen can only display at most four digits.
+const MAX_DISPLAY: u32 = 10000;
+
 #[derive(PartialEq, Debug)]
 enum Button
 {
@@ -46,6 +51,49 @@ impl Button
                     0
                 }
             }
+        }
+    }
+
+    pub fn execute_capped(&self, from: u32) -> Option<u32>
+    {
+        let result = match self
+        {
+            Button::None => Some(from),
+            Button::Append(i) =>
+            {
+                let result: String = from.to_string() + i.to_string().as_str();
+                result.parse::<u32>().ok()
+            },
+            Button::Multiply(i) => from.checked_mul(*i),
+            Button::Divide(i) => Some(from / i),
+            Button::Replace((a, b)) =>
+            {
+                let result = from.to_string().replace(&a.to_string(), &b.to_string());
+                result.parse::<u32>().ok()
+            },
+            Button::Octal =>
+            {
+                format!("{:o}", from).parse::<u32>().ok()
+            },
+            Button::Bksp =>
+            {
+                let mut result = from.to_string();
+                result.pop();
+                if result != ""
+                {
+                    result.parse::<u32>().ok()
+                }
+                else
+                {
+                    Some(0)
+                }
+            }
+        };
+
+        match result
+        {
+            Some(value) if value < MAX_DISPLAY => Some(value),
+            _ => None
         }
     }
 }
@@ -132,6 +180,43 @@ pub fn part1()
 
 pub fn part2()
 {
-    // [9] [*9] [/2] [1->9] [oct] [bksp]
+    // [7] [*5] [1->9] [/3] [oct] [0->5] [9] [*9] [bksp]
+    let input: Vec<Button> = vec![
+        Button::Append(7),
+        Button::Multiply(5),
+        Button::Replace((1, 9)),
+        Button::Divide(3),
+        Button::Octal,
+        Button::Replace((0, 5)),
+        Button::Append(9),
+        Button::Multiply(9),
+        Button::Bksp
+    ];
 
+    let mut found: HashSet<u32> = HashSet::new();
+    found.insert(0);
+
+    let mut queue: Vec<u32> = vec![0];
+
+    while let Some(current) = queue.pop()
+    {
+        for button in &input
+        {
+            if let Some(result) = button.execute_capped(current)
+            {
+                if found.insert(result)
+                {
+                    queue.push(result);
+                }
+            }
+        }
+    }
+
+    let mut sum: u32 = 0;
+    for i in found
+    {
+        sum += i;
+    }
+
+    println!("Part 2: {}", sum);
 }
