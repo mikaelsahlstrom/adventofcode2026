@@ -141,6 +141,10 @@ fn main()
             println!("Day 4");
             day4::part1();
             day4::part2();
+
+            println!("Day 5");
+            day5::part1();
+            day5::part2();
         }
     }
 }
