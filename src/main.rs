@@ -9,6 +9,7 @@ mod day4;
 mod day5;
 mod day6;
 mod day8;
+mod day11;
 
 #[derive(Parser)]
 #[command(author, version, about, long_about)]
@@ -166,6 +167,26 @@ fn main()
                 }
             }
         },
+        "11" =>
+        {
+            println!("Day 11");
+            match args.part.as_str()
+            {
+                "1" =>
+                {
+                    day11::part1();
+                },
+                "2" =>
+                {
+                    day11::part2();
+                },
+                "all" | &_ =>
+                {
+                    day11::part1();
+                    day11::part2();
+                }
+            }
+        },
         "all" | &_ =>
         {
             println!("Day 1");
@@ -191,6 +212,14 @@ fn main()
             println!("Day 6");
             day6::part1();
             day6::part2();
+
+            println!("Day 8");
+            day8::part1();
+            day8::part2();
+
+            println!("Day 11");
+            day11::part1();
+            day11::part2();
         }
     }
 }
